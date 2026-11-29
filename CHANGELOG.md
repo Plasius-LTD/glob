@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-11-29
+
 - Refresh npm dependency lockfile to current supported stable versions (weekly maintenance, 2026-11-29).
 
 ## [1.0.3] - 2026-11-25
@@ -28,7 +30,8 @@
   - Bounded nonrecursive matching and the build-tool compatibility surface required to remove picomatch from the site.
   - Explicit, temporary first-registration admission with exact-main verification, credential isolation and tested cleanup before permanent OIDC handover.
 
-[Unreleased]: https://github.com/Plasius-LTD/glob/compare/v1.0.3...HEAD
+[Unreleased]: https://github.com/Plasius-LTD/glob/compare/v1.0.4...HEAD
 [1.0.1]: https://github.com/Plasius-LTD/glob/releases/tag/v1.0.1
 [1.0.2]: https://github.com/Plasius-LTD/glob/releases/tag/v1.0.2
 [1.0.3]: https://github.com/Plasius-LTD/glob/releases/tag/v1.0.3
+[1.0.4]: https://github.com/Plasius-LTD/glob/releases/tag/v1.0.4
