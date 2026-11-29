@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Refresh npm dependency lockfile to current supported stable versions (weekly maintenance, 2026-11-29).
+
 ## [1.0.3] - 2026-11-25
 
 - Retire first-registration enrollment after the verified 1.0.2 release and
