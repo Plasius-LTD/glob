@@ -1,5 +1,7 @@
 # ADR 0003: Shared Schema package registration
 
+> Superseded by [ADR-0005](./adr-0005-tokenless-npm-publication.md). Historical token registration instructions below are no longer authorized.
+
 Status: Accepted; initial registration verified, ordinary OIDC handover validation remains required.
 Date: 2026-11-24. Package Task #9, site Story #2547 and Feature #1597.
 

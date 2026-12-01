@@ -112,12 +112,12 @@ picomatch is outside the owner's approved removal plan.
 
 ## Package registration and trusted publishing
 
-The release workflow follows the shared `@plasius/schema` template. Initial
-registration of `@plasius/glob@1.0.2` is verified and its enrollment descriptor is
-retired. Releases use main `cd.yml`, the `production` environment and npm Trusted
-Publishing through OIDC. Ordinary releases do not use `NPM_TOKEN`; an explicit
-first-registration request now fails before registry access. See the
-[registration design](docs/design/shared-first-registration.md) and
-[ADR 0003](docs/adrs/adr-0003-shared-schema-registration.md) for exact admission, credential cleanup
-and the OIDC handover checks. Each release remains incomplete until CD and npm
-registry integrity are verified.
+All releases use the verified Schema tokenless template: main `cd.yml`, the
+protected `production` environment and GitHub-hosted npm Trusted Publishing.
+Stored npm publishing credentials, registration opt-ins and fallback paths are
+not supported. The legacy registration helper permanently refuses requests
+without reading credentials or contacting npm. Read-only packaging has no
+production or OIDC authority. See the [release design](docs/design/tokenless-npm-publication.md)
+and [ADR-0005](docs/adrs/adr-0005-tokenless-npm-publication.md).
+Each release requires source/main CI, exact artifact/provenance verification and
+clean consumers before completion.
