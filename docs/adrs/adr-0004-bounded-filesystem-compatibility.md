@@ -16,7 +16,9 @@ iterative directory APIs and the existing bounded compiler for both selection
 and ignores. Support only recorded consumer options and fail explicitly on
 unsupported behavior, symlinks, cancellation or exhausted resource budgets.
 Maintain eight-operation asynchronous admission even after a caller times out
-until underlying native work settles. Do not copy upstream glob/picomatch code.
+until underlying native work settles, including root metadata lookup. Async
+traversal must never perform synchronous root I/O (#19). Do not copy upstream
+glob/picomatch code.
 
 Publish through the existing main/production CD workflow before downstream
 adoption. Security enforcement is unconditional, not controlled by the audio

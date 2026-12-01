@@ -19,7 +19,7 @@ const matcher = require('./index.cjs');
  * @property {false} [follow]
  * @property {string|string[]} [ignore]
  * @property {AbortSignal} [signal]
- * @property {Pick<typeof fs, 'opendir'|'opendirSync'>} [fs] Trusted instrumentation port.
+ * @property {Pick<typeof fs, 'opendir'|'opendirSync'> & Partial<Pick<typeof fs, 'lstat'>>} [fs] Trusted instrumentation port.
  * @property {number} [maximumEntries]
  * @property {number} [maximumDirectories]
  * @property {number} [maximumResults]
@@ -57,6 +57,7 @@ function request(patterns, options) {
   cancelled(signal);
   const io = options.fs ?? fs;
   if (!io || typeof io.opendir !== 'function' || typeof io.opendirSync !== 'function') throw new TypeError('Invalid filesystem port');
+  if (io.lstat !== undefined && typeof io.lstat !== 'function') throw new TypeError('Invalid filesystem port');
   const limits = { entries: limit(options.maximumEntries, 100000, 1000000), directories: limit(options.maximumDirectories, 10000, 100000),
     results: limit(options.maximumResults, 50000, 1000000), depth: limit(options.maximumDepth, 64, 128), timeout: limit(options.timeoutMs, 15000, 60000) };
   const matching = { dot: options.dot, nocase: options.nocase, nobrace: options.nobrace, noextglob: options.noextglob, noglobstar: options.noglobstar, nonegate: true };
@@ -100,6 +101,16 @@ function rootExists(req, root) {
   try { const info = fs.lstatSync(root); if (info.isSymbolicLink()) throw new Error('Traversal symlink root is unsupported'); return info.isDirectory(); }
   catch (error) { if (missing(error)) return false; throw error; }
 }
+/** @param {Request} req @param {string} root @param {AbortSignal} internal */
+async function rootExistsAsync(req, root, internal) {
+  check(req, internal);
+  let info;
+  try { info = await new Promise((resolve, reject) => (req.io.lstat ?? fs.lstat)(root, (error, value) => error ? reject(error) : resolve(value))); }
+  catch (error) { check(req, internal); if (missing(error)) return false; throw error; }
+  check(req, internal);
+  if (info.isSymbolicLink()) throw new Error('Traversal symlink root is unsupported');
+  return info.isDirectory();
+}
 /** @param {Request} req @param {Request['groups'][number]} group @param {Directory} current @param {import('node:fs').Dirent} entry
  * @param {Directory[]} queue @param {Set<string>} results @param {{entries:number,directories:number}} counts */
 function visit(req, group, current, entry, queue, results, counts) {
@@ -139,14 +150,15 @@ function globSync(patterns, options = {}) {
       finally { dir.closeSync(); }
     }
   }
-  return options.nosort ? [...results] : [...results].sort();
+  check(req);
+  return req.options.nosort ? [...results] : [...results].sort();
 }
 
 /** @param {Request} req @param {AbortSignal} internal @returns {Promise<string[]>} */
 async function walk(req, internal) {
   const results = new Set(); const counts = { entries: 0, directories: 0 };
   for (const group of req.groups) {
-    check(req, internal); if (!rootExists(req, group.root)) continue;
+    check(req, internal); if (!await rootExistsAsync(req, group.root, internal)) continue;
     /** @type {Directory[]} */ const queue = [{ relative: '', depth: 0 }];
     if (++counts.directories > req.limits.directories) throw new RangeError('Traversal directory limit exceeded');
     while (queue.length) {
@@ -158,6 +170,7 @@ async function walk(req, internal) {
       finally { await dir.close(); }
     }
   }
+  check(req, internal);
   return req.options.nosort ? [...results] : [...results].sort();
 }
 
