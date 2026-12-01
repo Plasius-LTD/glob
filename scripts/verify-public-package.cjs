@@ -4,7 +4,7 @@ const { execFileSync } = require('node:child_process');
 const { readFileSync } = require('node:fs');
 const { main: privacy } = require('./verify-private-artifacts.cjs');
 const { comparePackageArtifactAllowlist, findPrivateArtifactViolations } = require('./private-artifact-policy.cjs');
-const expected = Object.freeze(['LICENSE', 'README.md', 'dist/index.cjs', 'dist/index.cjs.map', 'dist/index.d.cts', 'dist/index.d.ts', 'dist/index.js', 'package.json']);
+const expected = Object.freeze(['LICENSE', 'README.md', 'dist/filesystem.cjs', 'dist/filesystem.cjs.map', 'dist/filesystem.d.cts', 'dist/index.cjs', 'dist/index.cjs.map', 'dist/index.d.cts', 'dist/index.d.ts', 'dist/index.js', 'package.json']);
 
 function verifyInventory(paths) {
   assert.equal(findPrivateArtifactViolations(paths).length, 0, 'Private artifacts are prohibited');
@@ -33,6 +33,9 @@ async function main(args = process.argv.slice(2)) {
   const module = await import('../dist/index.js');
   assert.equal(module.default('**/*.ts')('src/test.ts'), true);
   assert.equal(module.isMatch('.env', '**/.env', { dot: true }), true);
+  assert.equal(module.glob.sync, module.globSync);
+  assert.deepEqual(module.globSync('package.json', { cwd: process.cwd() }), ['package.json']);
+  assert.deepEqual(await module.glob('package.json', { cwd: process.cwd() }), ['package.json']);
   console.log('Package allowlist and CJS/ESM runtime checks passed');
 }
 if (require.main === module) main().catch(() => { console.error('Package verification failed; inventory or runtime did not satisfy the policy'); process.exitCode = 1; });

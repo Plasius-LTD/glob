@@ -198,4 +198,10 @@ function scan(pattern, options = {}) {
  * @returns {never} */
 function makeRe() { throw new TypeError('Glob-to-RegExp compilation is unsupported; use the matcher or an explicit reviewed RegExp filter'); }
 
-module.exports = Object.assign(glob, { isMatch, scan, makeRe });
+/** Lazy filesystem compatibility does not change the default matcher API.
+ * @param {string|string[]} patterns @param {import('./filesystem.cjs').FilesystemGlobOptions} [options] */
+function filesystemGlob(patterns, options) { return require('./filesystem.cjs').glob(patterns, options); }
+/** @param {string|string[]} patterns @param {import('./filesystem.cjs').FilesystemGlobOptions} [options] */
+function globSync(patterns, options) { return require('./filesystem.cjs').globSync(patterns, options); }
+const filesystem = Object.assign(filesystemGlob, { sync: globSync });
+module.exports = Object.assign(glob, { isMatch, scan, makeRe, glob: filesystem, globSync, sync: globSync });
