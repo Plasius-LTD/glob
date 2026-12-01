@@ -91,7 +91,8 @@ test('cancellation prevents further directory requests and closes the current ha
 
 test('timeouts retain ignored native I/O capacity until the underlying walks settle', async t => {
   const cwd = fixture(t); const callbacks = [];
-  const io = { ...fs, opendir(_target, _options, callback) { callbacks.push(callback); } };
+  const io = { ...fs, lstat(target, callback) { callback(null, fs.lstatSync(target)); },
+    opendir(_target, _options, callback) { callbacks.push(callback); } };
   try {
     const results = await Promise.allSettled(Array.from({ length: 8 }, () => api.glob('*', { cwd, fs: io, timeoutMs: 100 })));
     assert.ok(results.every(value => value.status === 'rejected'));
@@ -140,6 +141,40 @@ test('snapshots caller options and checks synchronous deadlines without truncati
     dir.readSync = () => { const until = Date.now() + 10; while (Date.now() < until) { /* Native-call delay fixture. */ } return read(); };
     dir.closeSync = () => { closed = true; close(); }; return dir;
   } };
+  assert.throws(() => api.globSync('*', { cwd, fs: io, timeoutMs: 5 }), /timeout/);
+  assert.equal(closed, true);
+});
+
+test('async root lookup never calls synchronous metadata APIs', async t => {
+  const cwd = fixture(t); const original = fs.lstatSync;
+  fs.lstatSync = () => { throw Error('synchronous metadata on async path'); };
+  try { assert.ok((await api.glob('*', { cwd })).length > 0); }
+  finally { fs.lstatSync = original; }
+});
+
+test('ignored root metadata retains admission and never opens directories after timeout', async t => {
+  const cwd = fixture(t); const callbacks = []; let opens = 0;
+  const io = { ...fs, lstat(_target, callback) { callbacks.push(callback); }, opendir() { opens++; throw Error('unexpected directory access'); } };
+  try {
+    const results = await Promise.allSettled(Array.from({ length: 8 }, () => api.glob('*', { cwd, fs: io, timeoutMs: 100 })));
+    assert.ok(results.every(value => value.status === 'rejected' && /timeout/.test(value.reason.message)));
+    assert.equal(callbacks.length, 8); assert.equal(opens, 0);
+    await assert.rejects(api.glob('*', { cwd, fs: io }), /capacity/);
+  } finally {
+    for (const callback of callbacks) callback(null, fs.lstatSync(cwd));
+    await new Promise(resolve => setImmediate(resolve));
+  }
+  assert.equal(opens, 0);
+  assert.ok((await api.glob('*', { cwd })).length > 0);
+  await assert.rejects(api.glob('*', { cwd, fs: { ...fs, lstat: true } }), /filesystem port/);
+});
+
+test('empty traversal still checks the synchronous completion deadline', t => {
+  const cwd = fixture(t); let closed = false;
+  const io = { ...fs, opendirSync() { return {
+    readSync() { const until = Date.now() + 10; while (Date.now() < until) { /* Blocking empty-read fixture. */ } return null; },
+    closeSync() { closed = true; },
+  }; } };
   assert.throws(() => api.globSync('*', { cwd, fs: io, timeoutMs: 5 }), /timeout/);
   assert.equal(closed, true);
 });

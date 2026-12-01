@@ -13,6 +13,11 @@ silently discard special entries or failed reads. Only explicit subtree ignores
 prune traversal; missing roots produce no matches. Deduplicate results across
 pattern groups and sort unless explicitly disabled.
 
+Task #19 requires asynchronous root `lstat` in the same retained-work boundary
+as directory reads. Tests prohibit synchronous root metadata and retain all
+eight slots for ignored metadata callbacks until settlement. Check the deadline
+at completion too, including empty or missing roots.
+
 Tests cover both modes, absolute/relative searches, pattern arrays, hidden files,
 ignores, preflight validation, budgets, symlinks, permissions, cancellation,
 cleanup and eight ignored-I/O admission slots. CJS/ESM packed exports and the

@@ -1,5 +1,9 @@
 # Bounded Filesystem Compatibility
 
+Async root metadata lookup must also use asynchronous native I/O. It shares the
+walk's deadline/cancellation/admission scope and retains admission until ignored
+metadata work settles. Never call a synchronous stat operation in the async path.
+
 Delivery: site Story #2561 / Feature #885 / Epic #884, supporting existing matcher
 adoption Task Plasius-LTD/plasius-ltd-site#2539. The inherited foundation flag is
 delivery metadata only: mandatory dependency integrity cannot be disabled.

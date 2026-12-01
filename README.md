@@ -53,6 +53,12 @@ or a complete replacement for every node-glob API. See the
 [design](docs/design/bounded-filesystem-compatibility.md) and
 [ADR 0004](docs/adrs/adr-0004-bounded-filesystem-compatibility.md).
 
+Async root metadata uses native asynchronous `lstat` inside the same admission,
+deadline and cancellation boundary. The instrumentation port may optionally
+provide Node-compatible `lstat`; ignored metadata work retains admission until
+settlement, just like ignored directory operations. No synchronous metadata
+lookup runs on the async traversal path.
+
 Supported matching options are `dot`, `nocase`, `nobrace`, `noextglob`,
 `noglobstar`, `nonegate`, `matchBase`/`basename`, `contains`, `windows` and
 `ignore` (a pattern or array). `posix` is accepted for existing callers; the

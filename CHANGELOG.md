@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Keep asynchronous root metadata inside traversal cancellation/deadline and
+  retained-admission boundaries; never call synchronous stat on the async path,
+  and verify completion deadlines even when traversal returns no entries (#19).
+
 ## [1.1.0] - 2026-12-01
 
 - Add lazy, bounded filesystem `glob`, `globSync`, `glob.sync` and `sync` APIs for
