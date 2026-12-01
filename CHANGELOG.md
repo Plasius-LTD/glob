@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-01
+
 - Keep asynchronous root metadata inside traversal cancellation/deadline and
   retained-admission boundaries; never call synchronous stat on the async path,
   and verify completion deadlines even when traversal returns no entries (#19).
@@ -42,9 +44,10 @@
   - Bounded nonrecursive matching and the build-tool compatibility surface required to remove picomatch from the site.
   - Explicit, temporary first-registration admission with exact-main verification, credential isolation and tested cleanup before permanent OIDC handover.
 
-[Unreleased]: https://github.com/Plasius-LTD/glob/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/Plasius-LTD/glob/compare/v1.1.1...HEAD
 [1.0.1]: https://github.com/Plasius-LTD/glob/releases/tag/v1.0.1
 [1.0.2]: https://github.com/Plasius-LTD/glob/releases/tag/v1.0.2
 [1.0.3]: https://github.com/Plasius-LTD/glob/releases/tag/v1.0.3
 [1.0.4]: https://github.com/Plasius-LTD/glob/releases/tag/v1.0.4
 [1.1.0]: https://github.com/Plasius-LTD/glob/releases/tag/v1.1.0
+[1.1.1]: https://github.com/Plasius-LTD/glob/releases/tag/v1.1.1
