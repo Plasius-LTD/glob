@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Require the shared tokenless OIDC release contract, permanently reject legacy credential registration, and isolate npm configuration during publication.
+
 ## [1.1.1] - 2026-12-01
 
 - Keep asynchronous root metadata inside traversal cancellation/deadline and
