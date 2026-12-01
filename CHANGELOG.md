@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- Add lazy, bounded filesystem `glob`, `globSync`, `glob.sync` and `sync` APIs for
+  recorded test-exclude/cacache consumers, preserving the callable matcher API
+  and applying the same bounded compiler to selection and ignore patterns (#16).
+- Reject unsupported traversal, enforce cancellation and resource budgets without
+  truncating discovery, and test handle cleanup and ignored native-I/O capacity.
+
 ## [1.0.4] - 2026-11-29
 
 - Refresh npm dependency lockfile to current supported stable versions (weekly maintenance, 2026-11-29).

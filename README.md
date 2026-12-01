@@ -16,6 +16,43 @@ export is callable, with `isMatch`, `scan` and an explicitly unsupported
 `makeRe` property. This is a compatibility adapter for the recorded Vite,
 Vitest, tinyglobby, fdir and Rollup use cases, not the entire picomatch API.
 
+## Filesystem Compatibility
+
+Named `glob()` and `globSync()` exports support the recorded `test-exclude` and
+`cacache` filesystem calls. The callable default remains the matcher; CommonJS
+callers use `const { glob } = require("@plasius/glob")`. `glob.sync` and `sync`
+are aliases of `globSync`. Filesystem support is loaded only when invoked.
+
+```js
+import { glob, globSync } from "@plasius/glob";
+const files = await glob("**/*.{ts,tsx}", {
+  cwd: process.cwd(), nodir: true, dot: true,
+  ignore: ["node_modules/**", ".git/**"],
+  signal: new AbortController().signal,
+});
+globSync("src/**/*.ts", { cwd: process.cwd(), nodir: true });
+```
+
+Options are `cwd`, `nodir`, `dot`, `posix`, `nocase`, `nobrace`, `noextglob`,
+`noglobstar`, `absolute`, `nosort`, `silent`, `follow: false`, `ignore` and
+`signal`. A trusted `fs` instrumentation port must provide Node-compatible
+`opendir` and `opendirSync`. Parent traversal, symlinks, mixed absolute/relative
+patterns, absolute ignores and unrecorded options are rejected. `silent` only
+permits missing-path races, never permission failures. Explicit `/**` ignores
+prune subtrees. Results are sorted and deduplicated unless `nosort` is set.
+
+Traversal fails rather than truncates at defaults of 100,000 entries, 10,000
+directories, 50,000 results, depth 64 or 15 seconds. Trusted callers can set
+`maximumEntries`, `maximumDirectories`, `maximumResults`, `maximumDepth` and
+`timeoutMs`, up to 1,000,000 entries/results, 100,000 directories, depth 128 and
+60 seconds. At most eight asynchronous walks may remain active; native I/O that
+ignores cancellation retains its slot until settlement. Sync deadlines are
+checked between entries and cannot interrupt a blocked native call. Use stable,
+trusted build trees: this is not a sandbox against concurrent filesystem mutation
+or a complete replacement for every node-glob API. See the
+[design](docs/design/bounded-filesystem-compatibility.md) and
+[ADR 0004](docs/adrs/adr-0004-bounded-filesystem-compatibility.md).
+
 Supported matching options are `dot`, `nocase`, `nobrace`, `noextglob`,
 `noglobstar`, `nonegate`, `matchBase`/`basename`, `contains`, `windows` and
 `ignore` (a pattern or array). `posix` is accepted for existing callers; the
@@ -42,12 +79,15 @@ would restore the failure class this package removes. Vite's optional custom
 glob strings when this adapter is installed. The current Plasius site has no
 custom asset glob filters. This restriction is covered by tests.
 
-For the approved site integration, npm's override maps the dependency name
-`picomatch` to the published `@plasius/glob` package. The alias remains a module
+For the approved site integration, npm overrides map the dependency names
+`picomatch` and `glob` to the verified published `@plasius/glob` package, after
+their respective matcher and filesystem compatibility gates pass. Each alias remains a module
 specifier used by upstream tools; package metadata, tarball and implementation
 must identify this package. Validate the complete build/test/coverage and
 security gates after replacement. Never use the alias to conceal picomatch
 source or an unresolved advisory.
+Aliases do not remove matcher implementations embedded in other packages'
+bundled source; those require a separate owning-package change and verification.
 
 Run `npm ci`, `npm run lint`, `npm run typecheck`, `npm run build`,
 `npm run test:coverage`, `npm run audit:npm` and `npm run pack:check`.
