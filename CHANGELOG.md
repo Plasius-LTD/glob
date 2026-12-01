@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-01
+
 - Require the shared tokenless OIDC release contract, permanently reject legacy credential registration, and isolate npm configuration during publication.
 
 ## [1.1.1] - 2026-12-01
@@ -46,10 +48,11 @@
   - Bounded nonrecursive matching and the build-tool compatibility surface required to remove picomatch from the site.
   - Explicit, temporary first-registration admission with exact-main verification, credential isolation and tested cleanup before permanent OIDC handover.
 
-[Unreleased]: https://github.com/Plasius-LTD/glob/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/Plasius-LTD/glob/compare/v1.1.2...HEAD
 [1.0.1]: https://github.com/Plasius-LTD/glob/releases/tag/v1.0.1
 [1.0.2]: https://github.com/Plasius-LTD/glob/releases/tag/v1.0.2
 [1.0.3]: https://github.com/Plasius-LTD/glob/releases/tag/v1.0.3
 [1.0.4]: https://github.com/Plasius-LTD/glob/releases/tag/v1.0.4
 [1.1.0]: https://github.com/Plasius-LTD/glob/releases/tag/v1.1.0
 [1.1.1]: https://github.com/Plasius-LTD/glob/releases/tag/v1.1.1
+[1.1.2]: https://github.com/Plasius-LTD/glob/releases/tag/v1.1.2
