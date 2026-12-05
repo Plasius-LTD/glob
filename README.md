@@ -3,6 +3,11 @@
 Bounded glob matching for Plasius build tools, backed by published minimatch 11's
 nonrecursive engine. No picomatch code or dependency is included.
 
+The engine is pinned to minimatch 11.0.10. Installed-engine regressions verify
+that special option keys cannot change another caller's cached matches;
+Plasius keeps its existing supported-options boundary and independent compilers.
+Hosts with an explicit minimatch override must update that override as well.
+
 ```js
 import glob, { isMatch, scan } from "@plasius/glob";
 const sourceFile = glob("src/**/*.ts", { ignore: "**/*.test.ts" });

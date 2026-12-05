@@ -28,7 +28,7 @@ async function main(args = process.argv.slice(2)) {
   verifyInventory(packed[0].files.map(file => file.path));
   const metadata = JSON.parse(readFileSync('package.json', 'utf8'));
   assert.deepEqual(metadata.files, ['dist']);
-  assert.equal(metadata.dependencies.minimatch, '11.0.9');
+  assert.equal(metadata.dependencies.minimatch, '11.0.10');
   assert.equal(require('../dist/index.cjs')('**/*.ts')('src/test.ts'), true);
   const module = await import('../dist/index.js');
   assert.equal(module.default('**/*.ts')('src/test.ts'), true);

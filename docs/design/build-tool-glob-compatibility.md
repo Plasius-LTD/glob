@@ -51,3 +51,23 @@ auditor exception; unrelated arcade admissions remain unchanged.
 Reject expanded patterns above 16 globstar segments before matching. Count
 the compiled globstar tokens so escaped stars and `noglobstar` remain literal.
 This prevents the engine recursion guard from silently omitting files.
+
+## Installed matcher maintenance
+
+Task #25 updates the exact minimatch engine to 11.0.10 while retaining the
+existing Plasius API and generated runtime. The wrapper compiles with
+`new Minimatch` and a fixed supported-options projection; it does not call
+the engine's module-global cached `minimatch()` helper. An own `__proto__`
+option is already rejected by the wrapper. Keep that boundary unchanged.
+
+Qualify the installed engine separately: JSON-supplied special option keys
+must not change a later independent caller's default matching. Cover both
+case sensitivity and hidden-file selection, explicit legitimate options,
+and different patterns. Exercise the existing wrapper after the engine
+checks and retain every recorded matching/filesystem case. A dependency
+refresh must not be described as a reproduced exploit of the public wrapper.
+
+Publish the maintenance patch through the existing tokenless workflow before
+consumers adopt it. Consumers that pin or override minimatch must update
+their own resolved dependency too; publishing this package cannot rewrite
+an existing consumer lockfile. Preserve source/main/consumer and audit gates.
