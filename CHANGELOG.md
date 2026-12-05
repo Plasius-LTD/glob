@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-12-05
+
 - Refresh the exact minimatch engine to 11.0.10 and verify installed-engine
   option isolation, preserving Plasius matching and filesystem behavior (#25).
 
@@ -51,7 +53,7 @@
   - Bounded nonrecursive matching and the build-tool compatibility surface required to remove picomatch from the site.
   - Explicit, temporary first-registration admission with exact-main verification, credential isolation and tested cleanup before permanent OIDC handover.
 
-[Unreleased]: https://github.com/Plasius-LTD/glob/compare/v1.1.2...HEAD
+[Unreleased]: https://github.com/Plasius-LTD/glob/compare/v1.1.3...HEAD
 [1.0.1]: https://github.com/Plasius-LTD/glob/releases/tag/v1.0.1
 [1.0.2]: https://github.com/Plasius-LTD/glob/releases/tag/v1.0.2
 [1.0.3]: https://github.com/Plasius-LTD/glob/releases/tag/v1.0.3
@@ -59,3 +61,4 @@
 [1.1.0]: https://github.com/Plasius-LTD/glob/releases/tag/v1.1.0
 [1.1.1]: https://github.com/Plasius-LTD/glob/releases/tag/v1.1.1
 [1.1.2]: https://github.com/Plasius-LTD/glob/releases/tag/v1.1.2
+[1.1.3]: https://github.com/Plasius-LTD/glob/releases/tag/v1.1.3
