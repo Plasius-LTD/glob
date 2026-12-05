@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Refresh the exact minimatch engine to 11.0.10 and verify installed-engine
+  option isolation, preserving Plasius matching and filesystem behavior (#25).
+
 ## [1.1.2] - 2026-12-01
 
 - Require the shared tokenless OIDC release contract, permanently reject legacy credential registration, and isolate npm configuration during publication.
