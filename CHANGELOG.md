@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Refresh npm dependency lockfile to current supported stable versions (weekly maintenance, 2026-12-06).
+
 ## [1.1.3] - 2026-12-05
 
 - Refresh the exact minimatch engine to 11.0.10 and verify installed-engine
