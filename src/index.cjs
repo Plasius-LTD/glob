@@ -156,6 +156,7 @@ function isMatch(input, patterns, options) { return glob(patterns, options)(inpu
  * @param {string} pattern @param {{parts?: boolean, nonegate?: boolean}} [options] */
 function scan(pattern, options = {}) {
   validatePattern(pattern);
+  if (typeof options !== 'object' || options === null || Array.isArray(options)) throw new TypeError('Scan options must be an object');
   for (const [key, value] of Object.entries(options)) {
     if (!['parts', 'nonegate'].includes(key) || (value !== undefined && typeof value !== 'boolean')) throw new TypeError(`Unsupported scan option: ${key}`);
   }
