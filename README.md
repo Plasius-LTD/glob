@@ -69,9 +69,11 @@ Supported matching options are `dot`, `nocase`, `nobrace`, `noextglob`,
 `ignore` (a pattern or array). `posix` is accepted for existing callers; the
 engine supports POSIX character classes. `returnIndex` is accepted for the
 anymatch wrapper, which owns the index result; this predicate returns booleans.
-The scanner supports `parts` and `nonegate` and returns prefix/base/glob and
-negation/magic classification. Unknown options throw rather than silently
-changing selection. Inputs are never logged by the matcher.
+The scanner returns prefix/base/glob and negation/magic classification.
+Omit the second argument to `scan` or pass `undefined` for defaults. Otherwise
+pass a non-null, non-array object with optional boolean `parts` and `nonegate`
+fields. Invalid arguments such as `false`, `0`, `""` and `[]` throw `TypeError`.
+Unknown options also throw. Inputs are never logged by the matcher.
 
 Extended or bare parenthesized groups cannot span path separators; use brace
 alternatives or a pattern array for those paths. Such groups throw explicitly.

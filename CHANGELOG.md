@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Fix `scan` accepting invalid option containers such as `false`, `0`, `""` and
+  `[]`. These now throw the documented `TypeError` (#32).
+
 ## [1.1.5] - 2026-12-13
 
 - Refresh npm dependency lockfile to current supported stable versions (weekly maintenance, 2026-12-13).

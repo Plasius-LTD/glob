@@ -21,6 +21,28 @@ test('preserves scanner base and parts used to prune directory traversal', () =>
   }
 });
 
+test('scanner rejects invalid option containers before inspecting their entries', () => {
+  for (const options of [false, 0, '', [], null, true, 1, 'parts', ['parts'], () => {}]) {
+    assert.throws(() => matcher.scan('file.ts', options), TypeError);
+  }
+});
+
+test('scanner preserves defaults and accepts only supported boolean options', () => {
+  const pattern = '!src/*.ts';
+  const defaults = matcher.scan(pattern);
+  assert.deepEqual(matcher.scan(pattern, undefined), defaults);
+  assert.deepEqual(matcher.scan(pattern, {}), defaults);
+  assert.equal(defaults.negated, true);
+  assert.equal(defaults.parts, undefined);
+  const literal = matcher.scan(pattern, { nonegate: true, parts: true });
+  assert.equal(literal.negated, false);
+  assert.deepEqual(literal.parts, ['!src', '*.ts']);
+  for (const options of [{ unknown: true }, { parts: 1 }, { nonegate: 'yes' }]) {
+    assert.throws(() => matcher.scan(pattern, options), TypeError);
+  }
+  assert.throws(() => matcher.scan('a'.repeat(1025)), RangeError);
+});
+
 test('handles arrays, ignores, leading negation, basename and Windows candidates', () => {
   assert.equal(matcher([])('anything'), false);
   assert.equal(matcher(['*.js', '*.ts'])('a.ts'), true);
