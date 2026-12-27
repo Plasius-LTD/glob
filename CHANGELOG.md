@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.1.6] - 2026-12-27
+
 - Fix `scan` accepting invalid option containers such as `false`, `0`, `""` and
   `[]`. These now throw the documented `TypeError` (#32).
 
@@ -64,7 +66,7 @@
   - Bounded nonrecursive matching and the build-tool compatibility surface required to remove picomatch from the site.
   - Explicit, temporary first-registration admission with exact-main verification, credential isolation and tested cleanup before permanent OIDC handover.
 
-[Unreleased]: https://github.com/Plasius-LTD/glob/compare/v1.1.5...HEAD
+[Unreleased]: https://github.com/Plasius-LTD/glob/compare/v1.1.6...HEAD
 [1.0.1]: https://github.com/Plasius-LTD/glob/releases/tag/v1.0.1
 [1.0.2]: https://github.com/Plasius-LTD/glob/releases/tag/v1.0.2
 [1.0.3]: https://github.com/Plasius-LTD/glob/releases/tag/v1.0.3
@@ -75,3 +77,4 @@
 [1.1.3]: https://github.com/Plasius-LTD/glob/releases/tag/v1.1.3
 [1.1.4]: https://github.com/Plasius-LTD/glob/releases/tag/v1.1.4
 [1.1.5]: https://github.com/Plasius-LTD/glob/releases/tag/v1.1.5
+[1.1.6]: https://github.com/Plasius-LTD/glob/releases/tag/v1.1.6
